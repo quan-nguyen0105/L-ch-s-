@@ -83,10 +83,13 @@
         el('a', { class: 'btn', href: '#/bai/' + i, text: r ? 'Làm lại' : 'Làm bài' })
       ]);
       if (r) {
-        actions.appendChild(el('button', {
-          class: 'btn ghost', text: 'Xoá kết quả',
-          onclick: () => { if (confirm('Xoá kết quả Bài ' + i + '?')) { clearResult(i); renderHome(); } }
-        }));
+        const delBtn = el('button', { class: 'btn ghost', text: 'Xoá kết quả' });
+        delBtn.addEventListener('click', () => {
+          if (delBtn.dataset.sure) { clearResult(i); renderHome(); return; }
+          delBtn.dataset.sure = '1';
+          delBtn.textContent = 'Bấm lần nữa để xoá';
+        });
+        actions.appendChild(delBtn);
       }
       card.appendChild(actions);
       grid.appendChild(card);
@@ -114,6 +117,7 @@
     const tf = lesson.tf;
     const answers = { mcq: {}, tf: {} };
     let submitted = false;
+    let warned = false;
 
     const root = el('div');
     const totalItems = mcq.length + tf.reduce((n, g) => n + g.s.length, 0);
@@ -207,12 +211,19 @@
     }
     function updateProgress() {
       progress.textContent = 'Đã trả lời ' + answeredCount() + '/' + totalItems;
+      progress.style.color = '';
+      warned = false;
     }
     updateProgress();
 
     function onSubmit() {
       const left = totalItems - answeredCount();
-      if (left > 0 && !confirm('Bạn còn ' + left + ' ý chưa trả lời. Vẫn nộp bài?')) return;
+      if (left > 0 && !warned) {
+        warned = true;
+        progress.textContent = 'Bạn còn ' + left + ' ý chưa trả lời. Bấm "Nộp bài" lần nữa để nộp.';
+        progress.style.color = '#b91c1c';
+        return;
+      }
       submitted = true;
       root.classList.add('locked-quiz');
 
