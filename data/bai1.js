@@ -1,0 +1,75 @@
+// Quy ước: o[0] là đáp án ĐÚNG, các phần tử còn lại là đáp án sai. Web tự xáo trộn khi hiển thị.
+// tf: ctx = đoạn thông tin; s = [[nội dung ý, true/false], ...]; table (tuỳ chọn) = bảng, hàng đầu là tiêu đề.
+(window.LESSONS = window.LESSONS || []).push({
+  id: 1,
+  title: 'Hiện thực lịch sử, nhận thức lịch sử, đối tượng và chức năng của Sử học',
+  mcq: [
+    { q: 'Ngành khoa học nào sau đây chuyên nghiên cứu về các sự kiện, hiện tượng đã diễn ra trong xã hội loài người; phát hiện ra quy luật phát sinh, phát triển và tiêu vong của nó?',
+      o: ['Sử học', 'Xã hội học', 'Triết học', 'Dân tộc học'] },
+    { q: 'Toàn bộ những gì đã diễn ra trong quá khứ, tồn tại một cách khách quan, không phụ thuộc vào ý muốn chủ quan của con người được gọi là',
+      o: ['hiện thực lịch sử.', 'nhận thức lịch sử.', 'tri thức lịch sử.', 'sử liệu.'] },
+    { q: 'Từ khi xã hội có giai cấp và nhà nước xuất hiện, ngành khoa học lịch sử (Sử học) được ra đời để thực hiện một trong những chức năng cơ bản nào sau đây?',
+      o: ['Ghi chép, lưu giữ quá khứ và rút ra bài học kinh nghiệm cho hiện tại, tương lai.', 'Chế tạo công cụ lao động và phát triển sản xuất.', 'Trực tiếp điều hành bộ máy nhà nước.', 'Chỉ phục vụ nhu cầu giải trí của tầng lớp thống trị.'] },
+    { q: 'Nội dung nào sau đây nhận thức chưa đầy đủ về đối tượng nghiên cứu của Sử học?',
+      o: ['Sử học chỉ nghiên cứu các cuộc chiến tranh và các triều đại.', 'Sử học nghiên cứu toàn bộ hoạt động của con người và xã hội loài người trong quá khứ.', 'Sử học nghiên cứu sự phát sinh, phát triển và tiêu vong của xã hội loài người.', 'Sử học nghiên cứu quá khứ trên các lĩnh vực kinh tế, chính trị, văn hoá, xã hội.'] },
+    { q: 'Nội dung nào sau đây phản ánh đúng và đầy đủ về đối tượng nghiên cứu của khoa học lịch sử (Sử học)?',
+      o: ['Toàn bộ hoạt động của con người và xã hội loài người trong quá khứ trên mọi lĩnh vực, nhằm phát hiện quy luật vận động, phát triển.', 'Chỉ các sự kiện chính trị và quân sự của các quốc gia.', 'Chỉ cuộc đời và sự nghiệp của các nhân vật lịch sử.', 'Chỉ những sự kiện đã được ghi chép trong sử sách.'] },
+    { q: 'Toàn bộ những tri thức, hiểu biết, những ý niệm và hình dung của con người về quá khứ đã xảy ra được hiểu là',
+      o: ['nhận thức lịch sử.', 'hiện thực lịch sử.', 'sử liệu.', 'di sản lịch sử.'] },
+    { q: 'Nội dung nào sau đây trình bày không đúng về khái niệm lịch sử?',
+      o: ['Lịch sử chỉ là những gì được ghi chép trong sách vở, những sự kiện chưa được ghi chép thì không phải là lịch sử.', 'Lịch sử là toàn bộ những gì đã diễn ra trong quá khứ.', 'Lịch sử là những hiểu biết, nhận thức của con người về quá khứ.', 'Lịch sử còn là tên gọi của khoa học nghiên cứu về quá khứ.'] },
+    { q: 'Việc nhận thức về đối tượng nghiên cứu của Sử học sẽ đúng nếu cho rằng: Sử học là một khoa học nghiên cứu các sự kiện, hiện tượng của xã hội loài người từ khi',
+      o: ['con người và xã hội loài người xuất hiện cho đến nay.', 'có chữ viết xuất hiện.', 'nhà nước đầu tiên ra đời.', 'xã hội phân chia giai cấp.'] },
+    { q: 'Trong khái niệm lịch sử, yếu tố nào sau đây luôn xuất hiện trước?',
+      o: ['Hiện thực lịch sử.', 'Nhận thức lịch sử.', 'Tri thức lịch sử.', 'Sử liệu lịch sử.'] },
+    { q: 'Hiện thực lịch sử là tất cả những',
+      o: ['sự kiện, hiện tượng đã diễn ra trong quá khứ, tồn tại khách quan, không phụ thuộc vào ý muốn của con người.', 'tri thức mà các nhà sử học đã thu thập và hệ thống được.', 'điều được ghi chép lại trong các bộ sử.', 'hiểu biết, quan điểm của con người về quá khứ.'] },
+    { q: 'Nhận thức lịch sử có sự khác nhau là do sự chi phối của yếu tố nào sau đây?',
+      o: ['Quan điểm, lập trường, mục đích, trình độ và phương pháp tiếp cận của người nhận thức.', 'Hiện thực lịch sử thay đổi theo thời gian.', 'Số lượng người tham gia sự kiện lịch sử.', 'Thời gian diễn ra sự kiện lịch sử dài hay ngắn.'] },
+    { q: 'Nội dung nào sau đây là một trong những chức năng cơ bản của Sử học?',
+      o: ['Giáo dục, rút ra bài học kinh nghiệm từ quá khứ.', 'Sản xuất của cải vật chất cho xã hội.', 'Ban hành và thực thi pháp luật.', 'Quản lí trực tiếp đời sống xã hội.'] },
+    { q: 'Trong quá trình thực hiện nhiệm vụ phục dựng lại hiện thực lịch sử, nhà sử học không bị chi phối bởi yếu tố nào sau đây?',
+      o: ['Mong muốn, ý chí của các nhân vật lịch sử trong quá khứ.', 'Quan điểm, lập trường, tư tưởng của nhà sử học.', 'Nguồn sử liệu mà nhà sử học có được.', 'Mục đích nghiên cứu và phương pháp tiếp cận của nhà sử học.'] },
+    { q: 'Nội dung nào sau đây là một trong những nhiệm vụ cơ bản của Sử học?',
+      o: ['Khôi phục, tái hiện lại bức tranh toàn cảnh của quá khứ và tìm ra quy luật phát triển của lịch sử.', 'Sáng tác tiểu thuyết lịch sử để giải trí.', 'Thay đổi những sự kiện đã xảy ra trong quá khứ.', 'Dự báo chính xác thời tiết trong tương lai.'] },
+    { q: 'Hai chức năng cơ bản của Sử học là',
+      o: ['chức năng khoa học và chức năng xã hội.', 'chức năng kinh tế và chức năng chính trị.', 'chức năng văn hoá và chức năng nghệ thuật.', 'chức năng quân sự và chức năng ngoại giao.'] }
+  ],
+  tf: [
+    { ctx: 'Cho thông tin, tư liệu sau đây:\n\nTrong Lời tựa sách “Đại Việt sử ký bản tục biên”, Phạm Công Trứ (1599—1675) viết:\n\n“Vì sao phải viết quốc sử? Vì sử chủ yếu là để ghi chép công việc. Có chính trị của một đời tất phải có sử một đời. Mà ngòi bút chép sử giữ nghị luận rất nghiêm, ca ngợi đời thịnh trị thì sáng tỏ ngang Mặt Trời, Mặt Trăng, lên án kẻ loạn tặc thì gay gắt như sương thu lạnh buốt, người thiện biết có thể bắt chước, người ác biết có thể tự răn, quan hệ đến việc chính trị không phải là không nhiều. Cho nên làm sử là cốt để cho được như thế”.',
+      src: '(Bài tựa sách Đại Việt sử ký bản tục biên, Phạm Công Trứ)',
+      s: [
+        ['Phạm Công Trứ khẳng định việc viết quốc sử chỉ nhằm giáo dục và nêu gương.', false],
+        ['Bài tựa sách của Phạm Công Trứ tóm tắt lại nội dung một tác phẩm văn học.', false],
+        ['Các yếu tố khác nhau trong khái niệm lịch sử được phản ánh qua đoạn trích trên.', true],
+        ['Đoạn trích cung cấp những tri thức quan trọng về chức năng và nhiệm vụ của Sử học.', true]
+      ] },
+    { ctx: 'Cho những thông tin lịch sử sau đây:\n\nNgày 6 và ngày 9-8-1945, không quân Mỹ ném bom nguyên tử xuống thành phố Hi-rô-si-ma và Na-ga-sa-ki của Nhật Bản. Ngày 15-8-1945, Nhật hoàng tuyên bố đầu hàng quân Đồng minh vô điều kiện. Đến nay, sự kiện Mỹ ném bom nguyên tử xuống Nhật Bản vẫn còn nhiều ý kiến:',
+      table: [
+        ['Nhà sử học', 'Tóm tắt nội dung quan điểm, ý kiến'],
+        ['Nhiều nhà sử học Mỹ', 'Mỹ ném bom nguyên tử xuống Nhật Bản làm cho Chiến tranh thế giới thứ hai chấm dứt sớm hơn nhiều tháng, hạn chế thiệt hại sinh mạng cho các bên tham chiến.'],
+        ['Các nhà sử học Nhật Bản, nhà Vật lí Anh-xtanh', 'Mỹ không cần thiết phải ném bom nguyên tử. Đó là tội ác chiến tranh, là hành vi tàn bạo chống lại loài người.']
+      ],
+      s: [
+        ['Hiện thực lịch sử có trước, nhận thức lịch sử có sau. Hiện thực lịch sử là duy nhất và không thể thay đổi, nhưng nhận thức lịch sử rất đa dạng và có thể thay đổi theo thời gian.', true],
+        ['Những thông tin trên phản ánh khái niệm lịch sử, đồng thời cho thấy sự phức tạp của nhận thức lịch sử thông qua cách thức tiếp cận lịch sử của các nhà sử học.', true],
+        ['Thực tiễn việc khôi phục sự kiện Mỹ ném bom nguyên tử ở trên cho thấy, nhận thức lịch sử luôn khách quan, còn hiện thực lịch sử vừa khách quan, vừa chủ quan.', false],
+        ['Mục đích nghiên cứu của các nhà sử học và các trường phái sử học đã chi phối mạnh mẽ kết quả khôi phục sự kiện Mỹ ném bom nguyên tử xuống Nhật Bản.', true]
+      ] },
+    { ctx: 'Cho những thông tin trong bảng sau đây:',
+      table: [
+        ['Danh nhân', 'Lời phát biểu/Nhận định'],
+        ['Hồ Chí Minh', '“Sử ta dạy cho ta bài học này: lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do. Trái lại, lúc nào dân ta không đoàn kết thì bị nước ngoài xâm lấn”.'],
+        ['Gioóc-giơ Ô-oen', '“Cách hữu hiệu nhất để huỷ diệt một dân tộc là phủ nhận và xoá bỏ sự hiểu biết của họ về lịch sử của chính họ”.'],
+        ['Xi-xé-rô', '“Lịch sử là bằng chứng của thời đại, là ngọn lửa của chân lí, là sinh mệnh của kí ức, là thầy dạy của cuộc sống và là sứ giả của cổ nhân”.'],
+        ['Lo Ác-tơn', '“Lịch sử không phải là gánh nặng cho kí ức mà là sự soi sáng của tâm hồn”.'],
+        ['Mác-cớt Ga-vây', '“... Một dân tộc mà không có kiến thức về lịch sử, nguồn gốc và văn hoá về dân tộc mình thì cũng giống như cây không có gốc”.']
+      ],
+      s: [
+        ['Bảng thông tin là nhận định của các danh nhân về nhiệm vụ cơ bản của Sử học.', true],
+        ['Nhận định của Hồ Chí Minh dựa trên cơ sở thực tiễn từ hiện thực lịch sử Việt Nam.', true],
+        ['Nhận định của các danh nhân ở trên trở thành tri thức lịch sử, được Sử học thừa nhận.', false],
+        ['Bảng thông tin mới chỉ phản ánh được một phần khái niệm lịch sử, đó là nhận thức lịch sử.', true]
+      ] }
+  ]
+});
