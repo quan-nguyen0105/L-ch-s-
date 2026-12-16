@@ -90,6 +90,13 @@
         ['Nền kinh tế của các nhà nước phương Đông cổ đại chủ yếu mang tính tự nhiên.', true],
         ['Tính bảo thủ trong nền kinh tế phương Đông cổ đại thể hiện qua sự kết hợp chặt chẽ giữa nông nghiệp và thủ công nghiệp.', true],
         ['Những hoạt động buôn bán và sự mở rộng của thị thành đã phá vỡ tính chất khép kín của các nhà nước phương Đông cổ đại.', false]
+      ] },
+    { ctx: 'Cho đoạn tư liệu sau đây:\n\n“Kim tự tháp Kê-ốp cao 147 m. Để xây dựng kim tự tháp này người ta sử dụng tới khoảng 2,3 triệu tảng đá, mỗi tảng nặng 2,5 - 4 tấn. Hàng triệu tảng đá được ghè đẽo theo kích thước đã định, rồi được mài nhẵn và xếp chồng lên nhau hàng trăm tầng, không có bất cứ một loại vật liệu kết dính nào mà vẫn đứng vững bốn, năm nghìn năm nay như muốn thách thức với thời gian,...”.',
+      s: [
+        ['Đoạn tư liệu mô tả về Kim tự tháp Kê-ốp của Ai Cập cổ đại, là công trình duy nhất của nền văn minh cổ xưa này còn lại cho đến ngày nay.', false],
+        ['Vật liệu dùng để xây dựng công trình này được sử dụng bằng những tảng đá lớn.', true],
+        ['Đây là công trình kiến trúc đồ sộ của nền văn minh cổ xưa, đã được UNESCO ghi danh là Di sản Văn hoá Thế giới vật thể đại diện cho nhân loại.', false],
+        ['Kim tự tháp Kê-ốp là minh chứng cho niềm tự hào của người Ai Cập: “Bất cứ thứ gì cũng sợ thời gian, nhưng bản thân thời gian lại sợ kim tự tháp”.', true]
       ] }
   ]
 });
