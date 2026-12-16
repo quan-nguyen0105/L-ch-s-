@@ -126,7 +126,6 @@ h1 { margin: 0 0 4px; }
 .result .actions { justify-content: center; margin-top: 14px; }
 .result .btn.secondary { background: #fff; color: var(--primary-dark); }
 
-.toggle { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: .92rem; color: var(--muted); }
 .qscore {
   float: right; margin-left: 10px; font-size: .8rem; font-weight: 700; padding: 2px 10px;
   border-radius: 999px; background: #eef2ff; color: var(--primary-dark); white-space: nowrap;

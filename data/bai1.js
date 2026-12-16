@@ -70,6 +70,22 @@
         ['Nhận định của Hồ Chí Minh dựa trên cơ sở thực tiễn từ hiện thực lịch sử Việt Nam.', true],
         ['Nhận định của các danh nhân ở trên trở thành tri thức lịch sử, được Sử học thừa nhận.', false],
         ['Bảng thông tin mới chỉ phản ánh được một phần khái niệm lịch sử, đó là nhận thức lịch sử.', true]
+      ] },
+    { ctx: 'Cho đoạn tư liệu sau đây:\n\n“Trước kia, thực dân Pháp còn cai trị nước ta, có những người trí thức Việt Nam rất thông thuộc lịch sử, địa lí và các chuyện thần thoại của nước Pháp, của Hy Lạp và La Mã. Nhưng khi hỏi đến các vị anh hùng là tổ tiên, ông cha mình, hỏi đến địa lí nước mình thì mù tịt. Nay ta độc lập, tự do rồi, cố nhiên ta không đào tạo nên những con người như thế.\n\n[...] ngày càng có nhiều người nước ngoài tìm hiểu rất kĩ về Việt Nam. Coi chừng, có nhiều người Việt Nam lại không hiểu rõ lịch sử, đất nước, con người và những cái vốn rất quý báu của mình bằng những người nước ngoài”.',
+      src: '(Hồ Chí Minh, Toàn tập, Tập 3, NXB Chính trị quốc gia Sự thật, Hà Nội, 2011, tr.671)',
+      s: [
+        ['Đoạn tư liệu cung cấp thông tin về những yếu tố khác nhau trong khái niệm lịch sử và địa lí.', true],
+        ['Đoạn trích vừa là thông điệp, vừa là lời cảnh báo cho mỗi cá nhân người dân Việt Nam: Phải hết sức coi trọng việc giáo dục lịch sử dân tộc trong công cuộc xây dựng và bảo vệ Tổ quốc.', true],
+        ['Từ đoạn trích và thực tiễn lịch sử cho thấy, Chủ tịch Hồ Chí Minh là danh nhân có ảnh hưởng lớn trong việc định hình phương pháp học tập và giáo dục lịch sử Việt Nam.', true],
+        ['Cụm từ “mù tịt” được Chủ tịch Hồ Chí Minh nêu trong đoạn trích chính là việc nhắc nhở nhiều trí thức Việt Nam không hiểu biết về lịch sử thế giới, trong đó có lịch sử Pháp.', false]
+      ] },
+    { ctx: 'Cho thông tin, tư liệu sau đây:\n\n“Theo các nguồn sử liệu, tín ngưỡng thờ cúng Hùng Vương đã phát triển mạnh mẽ từ rất lâu, trước khi chính thức được vinh danh vào thời Hậu Lê (1428 — 1789). Cho đến nay, Đảng và Nhà nước rất quan tâm tới việc thờ cúng các Vua Hùng, cấp kinh phí để tôn tạo không gian thờ cúng, đưa truyền thuyết Hùng Vương vào chương trình giảng dạy để giáo dục thế hệ trẻ, cho phép nhân dân cả nước nghỉ lễ ngày Giỗ Tổ để tham gia các hoạt động tế lễ, hướng về cội nguồn dân tộc.\n\nNăm 2023 đánh dấu 11 năm Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ được UNESCO ghi danh là Di sản Văn hoá phi vật thể của nhân loại, mà Đền Hùng là trung tâm thực hành tín ngưỡng thờ cúng Hùng Vương của dân tộc Việt Nam”.',
+      src: '(Theo: Nguyễn Thị Phương Dung, Phan Thanh An, “Vai trò di sản Đền Hùng đối với phát triển du lịch văn hoá”, Tạp chí Văn hoá nghệ thuật, số 533, tháng 5-2023)',
+      s: [
+        ['Đoạn tư liệu cung cấp tri thức lịch sử về Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ.', true],
+        ['Năm 2023, UNESCO chính thức ghi danh Tín ngưỡng thờ cúng Hùng Vương là Di sản Văn hoá phi vật thể của nhân loại.', false],
+        ['Kết hợp bảo tồn và phát triển du lịch ở Đền Hùng, không thuộc ngành công nghiệp văn hoá.', false],
+        ['Sử học có mối quan hệ mật thiết trong công tác bảo tồn và phát huy giá trị di sản Đền Hùng.', true]
       ] }
   ]
 });

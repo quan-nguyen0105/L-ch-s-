@@ -3,7 +3,6 @@
 
   const TOTAL_LESSONS = 9;
   const STORAGE_KEY = 'lichsu-results-v1';
-  const SHUFFLE_KEY = 'lichsu-shuffle';
 
   const lessons = (window.LESSONS || []).slice().sort((a, b) => a.id - b.id);
   const app = document.getElementById('app');
@@ -52,10 +51,6 @@
     const all = loadResults();
     delete all[id];
     persist(all);
-  }
-  const isShuffleOn = () => localStorage.getItem(SHUFFLE_KEY) !== '0';
-  function setShuffle(on) {
-    try { localStorage.setItem(SHUFFLE_KEY, on ? '1' : '0'); } catch (e) { /* bỏ qua */ }
   }
   const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
 
@@ -114,8 +109,7 @@
     document.title = 'Bài ' + id + ' – Ôn tập Lịch sử';
 
     // Xáo trộn câu hỏi và phương án mỗi lần làm; đáp án đúng luôn là phương án đầu trong file dữ liệu
-    const doShuffle = isShuffleOn();
-    const mix = arr => (doShuffle ? shuffle(arr) : arr.slice());
+    const mix = shuffle;
     const mcq = mix(lesson.mcq).map(q => ({
       q: q.q,
       options: mix(q.o.map((text, i) => ({ text, correct: i === 0 })))
@@ -135,18 +129,10 @@
       el('div', {}, [
         el('a', { href: '#/', class: 'btn secondary', text: '← Danh sách bài' }),
         el('h1', { text: 'Bài ' + id, style: 'margin-top:16px' }),
-        el('p', { class: 'lead', text: lesson.title }),
-        shuffleToggle()
+        el('p', { class: 'lead', text: lesson.title })
       ]),
       resultBox
     );
-
-    function shuffleToggle() {
-      const cb = el('input', { type: 'checkbox' });
-      cb.checked = doShuffle;
-      cb.addEventListener('change', () => { setShuffle(cb.checked); renderQuiz(id); });
-      return el('label', { class: 'toggle' }, [cb, ' Xáo trộn câu hỏi và đáp án (đổi sẽ làm lại bài)']);
-    }
 
     const mcqSection = el('div');
     mcqSection.appendChild(el('h2', { class: 'section-title', text: 'Phần I. Trắc nghiệm nhiều lựa chọn (' + mcq.length + ' câu)' }));
