@@ -3,7 +3,7 @@
 
   const TOTAL_LESSONS = 9;
   const STORAGE_KEY = 'lichsu-results-v1';
-  const POINT_PER_ITEM = 0.25; // mỗi câu trắc nghiệm / mỗi ý Đúng-Sai có trọng số bằng nhau
+  const SHUFFLE_KEY = 'lichsu-shuffle';
 
   const lessons = (window.LESSONS || []).slice().sort((a, b) => a.id - b.id);
   const app = document.getElementById('app');
@@ -52,6 +52,10 @@
     const all = loadResults();
     delete all[id];
     persist(all);
+  }
+  const isShuffleOn = () => localStorage.getItem(SHUFFLE_KEY) !== '0';
+  function setShuffle(on) {
+    try { localStorage.setItem(SHUFFLE_KEY, on ? '1' : '0'); } catch (e) { /* bỏ qua */ }
   }
   const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
 
@@ -110,33 +114,46 @@
     document.title = 'Bài ' + id + ' – Ôn tập Lịch sử';
 
     // Xáo trộn câu hỏi và phương án mỗi lần làm; đáp án đúng luôn là phương án đầu trong file dữ liệu
-    const mcq = shuffle(lesson.mcq).map(q => ({
+    const doShuffle = isShuffleOn();
+    const mix = arr => (doShuffle ? shuffle(arr) : arr.slice());
+    const mcq = mix(lesson.mcq).map(q => ({
       q: q.q,
-      options: shuffle(q.o.map((text, i) => ({ text, correct: i === 0 })))
+      options: mix(q.o.map((text, i) => ({ text, correct: i === 0 })))
     }));
-    const tf = lesson.tf;
+    const tf = mix(lesson.tf).map(g => Object.assign({}, g, { s: mix(g.s) }));
     const answers = { mcq: {}, tf: {} };
     let submitted = false;
     let warned = false;
 
     const root = el('div');
     const totalItems = mcq.length + tf.reduce((n, g) => n + g.s.length, 0);
+    const pt = 10 / totalItems; // mỗi câu trắc nghiệm / mỗi ý Đúng-Sai có điểm bằng nhau, tổng 10 điểm
+    const scoreTag = max => el('span', { class: 'qscore', text: fmt(max) + 'đ' });
 
     const resultBox = el('div');
     root.append(
       el('div', {}, [
         el('a', { href: '#/', class: 'btn secondary', text: '← Danh sách bài' }),
         el('h1', { text: 'Bài ' + id, style: 'margin-top:16px' }),
-        el('p', { class: 'lead', text: lesson.title })
+        el('p', { class: 'lead', text: lesson.title }),
+        shuffleToggle()
       ]),
       resultBox
     );
+
+    function shuffleToggle() {
+      const cb = el('input', { type: 'checkbox' });
+      cb.checked = doShuffle;
+      cb.addEventListener('change', () => { setShuffle(cb.checked); renderQuiz(id); });
+      return el('label', { class: 'toggle' }, [cb, ' Xáo trộn câu hỏi và đáp án (đổi sẽ làm lại bài)']);
+    }
 
     const mcqSection = el('div');
     mcqSection.appendChild(el('h2', { class: 'section-title', text: 'Phần I. Trắc nghiệm nhiều lựa chọn (' + mcq.length + ' câu)' }));
     const mcqNodes = mcq.map((item, qi) => {
       const box = el('div', { class: 'q' });
-      box.appendChild(el('div', { class: 'q-head' }, [el('span', { class: 'no', text: 'Câu ' + (qi + 1) + '.' }), item.q]));
+      const qs = scoreTag(pt);
+      box.appendChild(el('div', { class: 'q-head' }, [el('span', { class: 'no', text: 'Câu ' + (qi + 1) + '.' }), item.q, qs]));
       const optNodes = item.options.map((opt, oi) => {
         const input = el('input', { type: 'radio', name: 'mcq' + qi });
         const label = el('label', { class: 'opt' }, [input, el('span', {}, [String.fromCharCode(65 + oi) + '. ' + opt.text])]);
@@ -150,7 +167,7 @@
         return { label, input };
       });
       mcqSection.appendChild(box);
-      return { box, optNodes };
+      return { box, optNodes, qs };
     });
     root.appendChild(mcqSection);
 
@@ -160,9 +177,11 @@
       tfSection.appendChild(el('h2', { class: 'section-title', text: 'Phần II. Trắc nghiệm Đúng/Sai (' + tf.length + ' câu)' }));
       tf.forEach((group, gi) => {
         const box = el('div', { class: 'q' });
+        const qs = scoreTag(pt * group.s.length);
         box.appendChild(el('div', { class: 'q-head' }, [
           el('span', { class: 'no', text: 'Câu ' + (mcq.length + gi + 1) + '.' }),
-          'Đọc thông tin sau và cho biết mỗi ý là Đúng hay Sai.'
+          'Đọc thông tin sau và cho biết mỗi ý là Đúng hay Sai.',
+          qs
         ]));
         const ctx = el('div', { class: 'ctx' });
         ctx.appendChild(document.createTextNode(group.ctx));
@@ -197,7 +216,7 @@
           return { txt, btns, truth: st[1] };
         });
         tfSection.appendChild(box);
-        tfNodes.push({ box, stmtNodes });
+        tfNodes.push({ box, stmtNodes, qs });
       });
       root.appendChild(tfSection);
     }
@@ -228,6 +247,12 @@
       root.classList.add('locked-quiz');
 
       let correct = 0;
+      const perQ = [];
+      const showQ = (node, no, got, max) => {
+        node.qs.textContent = fmt(got) + '/' + fmt(max) + 'đ';
+        node.qs.classList.add(got >= max - 1e-9 ? 'full' : got > 0 ? 'part' : 'zero');
+        perQ.push({ no, got, max });
+      };
       mcqNodes.forEach((n, qi) => {
         const chosen = answers.mcq[qi];
         const ok = chosen !== undefined && mcq[qi].options[chosen].correct;
@@ -239,13 +264,15 @@
           if (mcq[qi].options[oi].correct) o.label.classList.add('is-correct');
           else if (oi === chosen) o.label.classList.add('is-wrong');
         });
+        showQ(n, qi + 1, ok ? pt : 0, pt);
       });
       tfNodes.forEach((g, gi) => {
         let groupOk = true;
+        let groupCorrect = 0;
         g.stmtNodes.forEach((s, si) => {
           const chosen = answers.tf[gi + '_' + si];
           const ok = chosen === s.truth;
-          if (ok) correct++; else groupOk = false;
+          if (ok) { correct++; groupCorrect++; } else groupOk = false;
           s.btns.forEach(b => {
             b.input.disabled = true;
             b.lab.classList.remove('selected');
@@ -257,15 +284,18 @@
           s.txt.appendChild(el('div', { class: 'verdict ' + (ok ? 'ok' : 'no'), text: note }));
         });
         g.box.classList.add(groupOk ? 'correct' : 'wrong');
+        showQ(g, mcq.length + gi + 1, groupCorrect * pt, g.stmtNodes.length * pt);
       });
 
-      const score10 = Math.round((correct / totalItems) * 1000) / 100;
+      const score10 = Math.round(correct * pt * 100) / 100;
       saveResult(id, { score10, correct, total: totalItems });
 
       resultBox.replaceChildren(el('div', { class: 'result' }, [
         el('div', { text: 'Kết quả Bài ' + id }),
         el('div', { class: 'score', text: fmt(score10) + ' / 10' }),
-        el('div', { class: 'detail', text: 'Đúng ' + correct + '/' + totalItems + ' ý' }),
+        el('div', { class: 'detail', text: 'Đúng ' + correct + '/' + totalItems + ' ý • mỗi ý ' + fmt(pt) + ' điểm' }),
+        el('div', { class: 'breakdown' }, perQ.map(q =>
+          el('span', { class: 'chip ' + (q.got >= q.max - 1e-9 ? 'full' : q.got > 0 ? 'part' : 'zero'), text: 'Câu ' + q.no + ': ' + fmt(q.got) }))),
         el('div', { class: 'actions' }, [
           el('button', { class: 'btn secondary', text: '🔁 Làm lại', onclick: () => renderQuiz(id) }),
           el('a', { class: 'btn secondary', href: '#/', text: 'Về danh sách bài' })

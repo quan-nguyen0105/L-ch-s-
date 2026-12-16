@@ -126,6 +126,20 @@ h1 { margin: 0 0 4px; }
 .result .actions { justify-content: center; margin-top: 14px; }
 .result .btn.secondary { background: #fff; color: var(--primary-dark); }
 
+.toggle { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: .92rem; color: var(--muted); }
+.qscore {
+  float: right; margin-left: 10px; font-size: .8rem; font-weight: 700; padding: 2px 10px;
+  border-radius: 999px; background: #eef2ff; color: var(--primary-dark); white-space: nowrap;
+}
+.qscore.full { background: var(--ok-bg); color: var(--ok); }
+.qscore.part { background: #fef3c7; color: #92400e; }
+.qscore.zero { background: var(--bad-bg); color: var(--bad); }
+.breakdown { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+.chip { font-size: .78rem; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,.9); }
+.chip.full { color: var(--ok); }
+.chip.part { color: #92400e; }
+.chip.zero { color: var(--bad); }
+
 @media (max-width: 560px) {
   .stmt { flex-direction: column; }
 }
